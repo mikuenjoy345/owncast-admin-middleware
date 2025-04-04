@@ -1,0 +1,10 @@
+[users]
+jjakke = ["streamer", "password"]
+
+[passwords_username] 
+username = "owncast"
+
+[passwords]
+the-password-for-admin-which-sh0uld-probably-change = "admin"
+aorsneitoarnets = "irc-tv-bot"
+aorinsteoiarsos  = "streamer"
