@@ -1,6 +1,7 @@
 #!/usr/bin/env perl
 use Mojolicious::Lite -signatures;
 use Mojo::UserAgent;
+use Mojo::JSON 'decode_json';
 use TOML qw(from_toml);
 use File::Slurper 'read_binary';
 use MIME::Base64 qw(encode_base64 decode_base64);
@@ -140,7 +141,10 @@ any '*' => sub ($c) {
 	);
 	$new_tx = $ua->start($new_tx);
 	debug 2, "Poked owncast, it's response: " . $new_tx->res->code;
-	$c->render(json => {oam_message => 'ok', oam_status => 200, content => $new_tx->res->body, status => $new_tx->res->code }, status => 200);
+	my $hash = decode_json($new_tx->res->body);
+	$hash->{oam_message} = "ok";
+	$hash->{oam_status} = 200;
+	$c->render(json => $hash, status => $new_tx->res->code);
 };
 
 sub owncast_admin_pass {
