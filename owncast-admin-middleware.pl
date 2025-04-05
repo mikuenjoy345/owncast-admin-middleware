@@ -5,7 +5,6 @@ use Mojo::JSON 'decode_json';
 use TOML qw(from_toml);
 use File::Slurper 'read_binary';
 use MIME::Base64 qw(encode_base64 decode_base64);
-use Smart::Comments;
 #use Carp::Always;
 
 BEGIN {
@@ -141,10 +140,13 @@ any '*' => sub ($c) {
 	);
 	$new_tx = $ua->start($new_tx);
 	debug 2, "Poked owncast, it's response: " . $new_tx->res->code;
-	my $hash = decode_json($new_tx->res->body);
-	$hash->{oam_message} = "ok";
-	$hash->{oam_status} = 200;
-	$c->render(json => $hash, status => $new_tx->res->code);
+	debug 2, $new_tx->res->body;
+	my $body = decode_json($new_tx->res->body);
+	if (ref $body eq 'HASH') {
+		$body->{oam_message} = "ok";
+		$body->{oam_status} = 200;
+	}
+	$c->render(json => $body, status => $new_tx->res->code);
 };
 
 sub owncast_admin_pass {
