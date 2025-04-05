@@ -113,7 +113,7 @@ helper try_auth => sub ($c, @args) {
 		return $users_auth->($auth[0], $auth[1]);
 	}
 	elsif ($ENV{ OAM_MODE } eq 'passwords') {
-		return $users_auth->($auth[0], $auth[1]);
+		return $password_auth->($auth[0], $auth[1]);
 	}
 	return 0;
 };
