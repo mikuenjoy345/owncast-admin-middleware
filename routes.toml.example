@@ -1,6 +1,11 @@
 # https://owncast.online/api/latest/  (Check for *Basic* Auth, Bearer Auth should poke owncast directly)
 # admin is freely passed
 
+# OAM special
+/oam/api/streamkeys        = [] # GET admin implied
+/oam/api/streamkeys/append = [] # POST [{"key":"comment"},{...}]
+/oam/api/streamkeys/delete = [] # POST ["the-key","another-key"]
+
 # Basic Auth ONLY
 /api/admin/accesstokens/delete = ["irc-tv-bot"]
 /api/admin/accesstokens/create = ["irc-tv-bot"]
