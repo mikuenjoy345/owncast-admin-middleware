@@ -81,7 +81,7 @@ Note that there aren't any 'default values' but these are ok for development.  A
 ## Suggested start method
 A suggested start method that will automatically restart the program if changes have been made to any TOML file:
 ```
-morbo -m production -l http://127.0.0.23:300 -w "$OAM_ADMIN_FILE" -w "$OAM_USER_FILE" -w "$OAM_ROUTE_FILE" ./owncast-admin-middleware.pl
+morbo -m production -l http://127.0.0.23:3000 -w "$OAM_ADMIN_FILE" -w "$OAM_USER_FILE" -w "$OAM_ROUTE_FILE" ./owncast-admin-middleware.pl
 ```
 
 There is also a 'start.sh' that exports all environment variables and launches morbo like in the code block.

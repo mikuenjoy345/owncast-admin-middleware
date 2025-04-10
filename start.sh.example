@@ -13,4 +13,4 @@ export OAM_USERS_TO_STREAM_KEYS=1          # 1 = automagically convert users.tom
 
 export MOJO_REVERSE_PROXY=1                # comment out if not behind a reverse proxy, this tells mojolicious which ip address is 'real'
 
-morbo -m production -l http://127.0.0.23:300 -w "$OAM_ADMIN_FILE" -w "$OAM_USER_FILE" -w "$OAM_ROUTE_FILE" ./owncast-admin-middleware.pl
+morbo -m production -l http://127.0.0.23:3000 -w "$OAM_ADMIN_FILE" -w "$OAM_USER_FILE" -w "$OAM_ROUTE_FILE" ./owncast-admin-middleware.pl
