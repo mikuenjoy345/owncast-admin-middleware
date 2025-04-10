@@ -4,9 +4,13 @@ export OAM_ADMIN_FILE='./admin.txt'
 export OAM_USER_FILE='./users.toml'
 export OAM_ROUTE_FILE='./routes.toml'
 export OAM_MODE='both'                     # users = user+pass, passwords = pass only, both = both ok
-export OAM_VERBOSITY=1                     # 0 errors, 1 who and/or what passwords, 2 programming stuff
+export OAM_VERBOSITY=1                     # 0 errors, 1 ip address and request, 2 programming stuff, 3 secrets in your log file 😱️
 export OAM_OWNCAST_HOSTNAME=localhost
 export OAM_OWNCAST_PORT=8080               # do not omit
+
+export OAM_STREAMKEY_PREFIX='OAM__'
+export OAM_USERS_TO_STREAM_KEYS=1          # 1 = automagically convert users.toml to relevent stream keys using their password regardless of OAM_MODE, 0 = no
+
 export MOJO_REVERSE_PROXY=1                # comment out if not behind a reverse proxy, this tells mojolicious which ip address is 'real'
 
-morbo -m production -l http://127.0.0.23:3000 ./owncast-admin-middleware.pl
+morbo -m production -l http://127.0.0.23:300 -w "$OAM_ADMIN_FILE" -w "$OAM_USER_FILE" -w "$OAM_ROUTE_FILE" ./owncast-admin-middleware.pl
