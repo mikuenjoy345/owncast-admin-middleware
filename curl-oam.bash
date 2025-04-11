@@ -46,7 +46,7 @@ case $ccommand in
 		apppendd-key $5
 		;;
 	append)
-		apppendd $5
+		apppendd $5 $6
 		;;
 	delete)
 		delette $5
