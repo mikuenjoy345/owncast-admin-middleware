@@ -13,9 +13,11 @@ MIME::Base64    (?)
 ```
 (? = I don't know if they're bundled with mojolicious, or core (MIME::Base64))
 
-This program uses toml files to determine 'users' and their passwords as well as the routes that this program is allowed to poke.  Users can be assigned a 'role', and each route can be assigned many roles.  If user role and route role matches, the request is then made to owncast as if the user used the admin usernamed and password.  View the respective TOML files for more details.
+This program sits in between Owncast's API and your user.  This user is able to use */api/admin/* paths *if* his 'role' allows it.  Each route has an array of 'roles' associated with it.
 
-the admin file should just be a text file with the admin password.
+One particularly useful feature of this program is it's ability to append or delete stream-keys without nuking an entire set.  It can also create stream-keys for users using their password and can watch the user file for changes and automatically update Owncast's stream-key set.
+
+This program, for now 👀️, doesn't work with Owncast's admin web-page.
 
 ## users.toml
 ``` toml
